@@ -73,4 +73,39 @@ public class ConfiguracaoJogo {
             case "NoOperation" -> this.noOperation = valor;
         }
     }
+
+    public String getAppId() { return appId; }
+    public String getUserName() { return userName; }
+    public String getLanguage() { return language; }
+    public String getOffline() { return offline; }
+    public String getAutoDLC() { return autoDLC; }
+    public String getBuildId() { return buildId; }
+    public String getDlcName() { return dlcName; }
+    public String getUpdateDB() { return updateDB; }
+    public String getSignature() { return signature; }
+    public String getWindowInfo() { return windowInfo; }
+    public String getLvWindowInfo() { return lvWindowInfo; }
+    public String getApplicationPath() { return applicationPath; }
+    public String getWorkingDirectory() { return workingDirectory; }
+    public String getWaitForExit() { return waitForExit; }
+    public String getNoOperation() { return noOperation; }
+
+    public void imprimirConfiguracoes() {
+        System.out.println("=== Dados do Arquivo de Configuracao ===");
+        System.out.println("AppId=" + appId);
+        System.out.println("UserName=" + userName);
+        System.out.println("Language=" + language);
+        System.out.println("Offline=" + offline);
+        System.out.println("AutoDLC=" + autoDLC);
+        System.out.println("BuildId=" + buildId);
+        System.out.println("DLCName=" + dlcName);
+        System.out.println("UpdateDB=" + updateDB);
+        System.out.println("Signature=" + signature);
+        System.out.println("WindowInfo=" + windowInfo);
+        System.out.println("LVWindowInfo=" + lvWindowInfo);
+        System.out.println("ApplicationPath=" + applicationPath);
+        System.out.println("WorkingDirectory=" + workingDirectory);
+        System.out.println("WaitForExit=" + waitForExit);
+        System.out.println("NoOperation=" + noOperation);
+    }
 }
