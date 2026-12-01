@@ -1,33 +1,35 @@
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class ConfiguracaoJogo {
 
     private static ConfiguracaoJogo instancia;
-    private static final String ARQUIVO_CONFIG = "config.ini";
+    private static final Path ARQUIVO_CONFIG = Path.of("config.ini");
 
-    private String appId;
-    private String userName;
-    private String language;
-    private String offline;
-    private String autoDLC;
-    private String buildId;
-    private String dlcName;
-    private String updateDB;
-    private String signature;
-    private String windowInfo;
-    private String lvWindowInfo;
-    private String applicationPath;
-    private String workingDirectory;
-    private String waitForExit;
-    private String noOperation;
+    private String appId = "";
+    private String userName = "";
+    private String language = "";
+    private String offline = "";
+    private String autoDLC = "";
+    private String buildId = "";
+    private String dlcName = "";
+    private String updateDB = "";
+    private String signature = "";
+    private String windowInfo = "";
+    private String lvWindowInfo = "";
+    private String applicationPath = "";
+    private String workingDirectory = "";
+    private String waitForExit = "";
+    private String noOperation = "";
 
     private ConfiguracaoJogo() {
         carregarConfiguracoes();
     }
 
-    public static ConfiguracaoJogo getInstance() {
+    public static synchronized ConfiguracaoJogo getInstance() {
         if (instancia == null) {
             instancia = new ConfiguracaoJogo();
         }
@@ -35,14 +37,17 @@ public class ConfiguracaoJogo {
     }
 
     private void carregarConfiguracoes() {
-        System.out.println("[ConfiguracaoJogo] Lendo arquivo " + ARQUIVO_CONFIG + " do disco...");
-        try (BufferedReader reader = new BufferedReader(new FileReader(ARQUIVO_CONFIG))) {
+        System.out.println("[ConfiguracaoJogo] Lendo arquivo " + ARQUIVO_CONFIG + " do disco (apenas uma vez)...");
+        try (BufferedReader reader = Files.newBufferedReader(ARQUIVO_CONFIG, StandardCharsets.UTF_8)) {
             String linha;
             while ((linha = reader.readLine()) != null) {
-                String[] partes = linha.split("=");
-                if (partes.length == 2) {
-                    atribuirCampo(partes[0].trim(), partes[1].trim());
+                if (linha.isBlank() || !linha.contains("=")) {
+                    continue;
                 }
+                // split("=", 2) preserva '=' em valores Base64 (WindowInfo / LVWindowInfo)
+                // e aceita valores vazios como WorkingDirectory=
+                String[] partes = linha.split("=", 2);
+                atribuirCampo(partes[0].trim(), partes[1].trim());
             }
         } catch (IOException e) {
             throw new RuntimeException("Erro ao ler arquivo de configuracao: " + e.getMessage(), e);
